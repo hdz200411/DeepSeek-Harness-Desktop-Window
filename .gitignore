@@ -1,0 +1,13 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# 本机用户数据（外观配置、个人背景图片、调试脚本）
+settings.json
+assets/bg/
+debug/
+
+# 日志
+*.log

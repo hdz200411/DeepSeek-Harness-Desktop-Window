@@ -1,0 +1,68 @@
+{
+  "name": "deepseek-harness",
+  "version": "1.0.1",
+  "private": true,
+  "description": "DeepSeek Harness desktop glass window (Electron + Windows 11 acrylic)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack-dsh": "node pack-dsh.cjs",
+    "dist": "node pack-dsh.cjs && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.deepseek.harness.window",
+    "productName": "DeepSeek Harness",
+    "compression": "normal",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "settings.json",
+      "assets/**",
+      "!assets/bg/**"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/dsh-bundle.zip",
+        "to": "dsh-bundle.zip"
+      },
+      {
+        "from": "C:/Program Files/nodejs/node.exe",
+        "to": "runtime/node.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/deepseek-harness.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DeepSeek Harness",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "differentialPackage": false,
+      "artifactName": "DeepSeek-Harness-Setup-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.0"
+  }
+}
